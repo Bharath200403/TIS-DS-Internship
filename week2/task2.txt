@@ -1,0 +1,204 @@
+Why is NumPy Faster Than Python Lists?
+
+NumPy is significantly faster than Python lists because of the following reasons:
+1. Homogeneous Data Type
+Python lists can store mixed data types.
+NumPy arrays store elements of the same type.
+This allows efficient memory usage and faster computation.
+
+Example:
+import numpy as np
+
+arr = np.array([1,2,3,4])
+2. Contiguous Memory Allocation
+Python lists store references (pointers).
+NumPy arrays store data in continuous memory blocks.
+CPU cache optimization makes operations faster.
+
+3. Written in C Language
+NumPy’s core is implemented in C.
+Operations execute at compiled C speed.
+Python loops are slower because they are interpreted.
+
+4. Vectorization (No Python Loops)
+
+Python:
+
+lst = [1,2,3,4]
+result = []
+for i in lst:
+    result.append(i*2)
+
+NumPy:
+
+arr = np.array([1,2,3,4])
+result = arr * 2
+
+NumPy avoids Python loop overhead.
+
+2️⃣ What is Broadcasting?
+
+Broadcasting allows NumPy to perform operations on arrays of different shapes.
+
+Example:
+
+a = np.array([1,2,3])
+b = 5
+
+print(a + b)
+
+Output:
+
+[6 7 8]
+
+Here, scalar 5 is automatically broadcasted across the array.
+
+Example with 2D:
+
+a = np.array([[1,2,3],
+              [4,5,6]])
+
+b = np.array([1,1,1])
+
+print(a + b)
+3️⃣ What is Vectorization? Why Important?
+Vectorization means performing operations on entire arrays without loops.
+Example:
+
+arr = np.array([1,2,3,4])
+print(arr + 10)
+Why Important?
+
+Faster execution
+
+Cleaner code
+
+Less memory usage
+
+Ideal for large datasets
+
+Used heavily in:
+
+Machine Learning
+
+Data Science
+
+Deep Learning
+
+4️⃣ How NumPy Integrates with Machine Learning?
+
+NumPy is the foundation of ML libraries.
+
+🔹 Used in:
+
+Scikit-learn
+
+TensorFlow
+
+PyTorch
+
+Pandas
+
+🔹 Why?
+
+Stores training data as arrays
+
+Matrix operations for linear algebra
+
+Dot product for neural networks
+
+Gradient calculations
+
+Example:
+
+X = np.array([[1,2],[3,4]])
+y = np.array([0,1])
+
+Linear algebra:
+
+np.dot(X, y)
+5️⃣ Advantages of NumPy in Industry
+
+✔ Fast numerical computation
+✔ Efficient memory usage
+✔ Supports large datasets
+✔ Powerful mathematical functions
+✔ Integration with ML & AI tools
+✔ Used in finance, healthcare, research, analytics
+
+6️⃣ Creating Single & Multi-Dimensional Arrays
+🔹 1D Array
+arr1 = np.array([1,2,3,4])
+🔹 2D Array
+arr2 = np.array([[1,2,3],
+                 [4,5,6]])
+🔹 3D Array
+arr3 = np.array([[[1,2],[3,4]],
+                 [[5,6],[7,8]]])
+7️⃣ Indexing & Slicing
+🔹 1D Indexing
+arr = np.array([10,20,30,40,50])
+
+print(arr[0])      # 10
+print(arr[-1])     # 50
+print(arr[1:4])    # [20 30 40]
+🔹 2D Indexing
+arr2 = np.array([[1,2,3],
+                 [4,5,6]])
+
+print(arr2[0,1])   # 2
+print(arr2[:,1])   # Column
+print(arr2[0,:])   # Row
+8️⃣ NumPy Properties
+arr = np.array([[1,2,3],[4,5,6]])
+🔹 shape
+
+Returns dimensions:
+
+arr.shape
+# (2,3)
+🔹 size
+
+Total elements:
+
+arr.size
+# 6
+🔹 dtype
+
+Data type:
+
+arr.dtype
+# int64
+🔹 ndim
+
+Number of dimensions:
+
+arr.ndim
+# 2
+🔹 ndmin
+
+Ensures minimum dimension:
+
+arr = np.array([1,2,3], ndmin=2)
+
+9️⃣ Statistical & Aggregate Functions
+arr = np.array([10,20,30,40,50])
+🔹 Mean
+np.mean(arr)
+🔹 Median
+np.median(arr)
+🔹 Standard Deviation
+np.std(arr)
+🔹 Sum
+np.sum(arr)
+🔹 Min & Max
+np.min(arr)
+np.max(arr)
+🔹 Variance
+np.var(arr)
+🔹 Axis-based Aggregation
+arr2 = np.array([[1,2,3],
+                 [4,5,6]])
+
+np.sum(arr2, axis=0)  # column wise
+np.sum(arr2, axis=1)  # row wise

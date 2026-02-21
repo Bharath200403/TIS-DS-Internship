@@ -1,0 +1,152 @@
+1️⃣ Uniform Distribution
+🔹 Definition:
+
+Uniform distribution is a probability distribution where all values within a given range have equal probability of occurring.
+
+It is also called rectangular distribution.
+
+🔹 When to Use:
+
+When every outcome between two values is equally likely
+
+Random temperature generation
+
+Random sampling within range
+
+Simulations where no bias exists
+
+🔹 Parameters:
+
+low (a) → minimum value
+
+high (b) → maximum value
+
+🔹 Generate 100 Random Temperatures Between 25°C and 40°C
+import numpy as np
+
+temperatures = np.random.uniform(25, 40, 100)
+print(temperatures)
+
+2️⃣ Normal Distribution
+🔹 Definition:
+
+Normal distribution is a symmetric, bell-shaped distribution where most values cluster around the mean.
+
+Also called Gaussian distribution.
+
+🔹 When to Use:
+
+Student marks
+
+Heights of people
+
+Measurement errors
+
+Natural phenomena
+
+Machine learning assumptions
+
+🔹 Parameters:
+
+mean (μ) → average value
+
+standard deviation (σ) → spread of data
+
+size → number of values
+
+🔹 Simulate 50 Student Marks (Mean=60, Std=10)
+marks = np.random.normal(60, 10, 50)
+print(marks)
+
+3️⃣ Binomial Distribution
+🔹 Definition:
+
+Binomial distribution gives the probability of a fixed number of successes in a fixed number of independent trials.
+
+Example: Coin toss.
+
+🔹 When to Use:
+
+Coin toss (Head/Tail)
+
+Pass/Fail
+
+Yes/No surveys
+
+Quality control testing
+
+🔹 Parameters:
+
+n → number of trials
+
+p → probability of success
+
+size → number of simulations
+
+🔹 Simulate 100 Coin Toss Results
+
+(Assume 1 toss per experiment, probability = 0.5)
+
+coin_toss = np.random.binomial(n=1, p=0.5, size=100)
+print(coin_toss)
+
+If you want number of heads in 10 tosses:
+
+coin_toss = np.random.binomial(n=10, p=0.5, size=100)
+print(coin_toss)
+
+4️⃣ Poisson Distribution
+🔹 Definition:
+
+Poisson distribution models the number of events occurring in a fixed interval of time or space.
+
+🔹 When to Use:
+
+Customers visiting a store
+
+Calls received in call center
+
+Website traffic
+
+Machine failures
+
+🔹 Parameters:
+
+λ (lambda) → average number of events
+
+size → number of samples
+
+🔹 Generate Number of Customers Visiting Store Per Hour
+
+(Assume average 20 customers per hour)
+
+customers = np.random.poisson(lam=20, size=100)
+print(customers)
+
+5️⃣ Exponential Distribution
+🔹 Definition:
+
+Exponential distribution models the time between events in a Poisson process.
+
+🔹 When to Use:
+
+Waiting time between customers
+
+Time between failures
+
+Service center waiting time
+
+Arrival intervals
+
+🔹 Parameters:
+
+scale = 1/λ
+
+size → number of values
+
+🔹 Generate 30 Waiting Times Between Customer Arrivals
+
+(Assume average rate λ = 2 customers per minute → scale = 1/2 = 0.5)
+
+waiting_times = np.random.exponential(scale=0.5, size=30)
+print(waiting_times)

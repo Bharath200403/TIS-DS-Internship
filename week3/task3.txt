@@ -1,0 +1,398 @@
+1️⃣ What is Statistics?
+
+Statistics is the branch of mathematics that deals with collecting, organizing, analyzing, interpreting, and presenting data.
+
+It helps in:
+
+Making decisions
+
+Drawing conclusions
+
+Predicting future trends
+
+2️⃣ Types of Statistics
+
+There are two main types:
+
+🔹 1. Descriptive Statistics
+
+Describes and summarizes data.
+
+Examples:
+
+Mean
+
+Median
+
+Mode
+
+Standard deviation
+
+Charts and graphs
+
+🔹 2. Inferential Statistics
+
+Makes predictions or conclusions about a population based on a sample.
+
+Examples:
+
+Hypothesis testing
+
+T-test
+
+Z-test
+
+ANOVA
+
+Confidence intervals
+
+3️⃣ What is Central Tendency?
+
+Central tendency refers to a value that represents the center or typical value of a dataset.
+
+Types:
+
+Mean (Average)
+
+Median (Middle value)
+
+Mode (Most frequent value)
+
+Hands-on Code:
+import numpy as np
+
+data = [10, 20, 30, 40, 50]
+
+print("Mean:", np.mean(data))
+print("Median:", np.median(data))
+4️⃣ Measures of Dispersion
+
+Dispersion shows how spread out the data is.
+
+🔹 Range
+
+Difference between max and min.
+Range = Max − Min
+
+🔹 Variance
+
+Average squared difference from mean.
+
+🔹 Standard Deviation (Std)
+
+Square root of variance.
+Shows how far data deviates from mean.
+
+🔹 IQR (Inter Quartile Range)
+
+Difference between Q3 and Q1.
+IQR = Q3 − Q1
+
+Example:
+
+import numpy as np
+
+data = [10, 20, 30, 40, 50]
+
+print("Range:", max(data) - min(data))
+print("Variance:", np.var(data))
+print("Std Dev:", np.std(data))
+5️⃣ What is T-Test?
+
+T-test is used to compare means when:
+
+Sample size is small (< 30)
+
+Population standard deviation is unknown
+
+Types:
+
+One-sample t-test
+
+Independent t-test
+
+Paired t-test
+
+6️⃣ What is Z-Test?
+
+Z-test is used to compare means when:
+
+Sample size is large (> 30)
+
+Population standard deviation is known
+
+7️⃣ What is ANOVA?
+
+ANOVA (Analysis of Variance) is used to compare means of more than 2 groups.
+
+Example:
+Compare marks of 3 different classes.
+
+Assumptions:
+
+Data is normally distributed
+
+Homogeneity of variance
+
+Independent observations
+
+8️⃣ What is P-Value?
+
+P-value tells us the probability that results occurred by chance.
+
+If:
+
+p < 0.05 → Reject null hypothesis
+
+p > 0.05 → Fail to reject null hypothesis
+
+9️⃣ What is Hypothesis Testing?
+
+A statistical method to test an assumption about population.
+
+Steps:
+
+Define Null hypothesis (H0)
+
+Define Alternative hypothesis (H1)
+
+Choose significance level
+
+Calculate test statistic
+
+Make decision
+
+🔟 What is Z-Score?
+
+Z-score tells how many standard deviations a value is from mean.
+
+Formula:
+
+Z = (X − Mean) / Std
+
+Example:
+
+import scipy.stats as stats
+
+stats.zscore([10,20,30,40,50])
+1️⃣1️⃣ Why Significance Level is Important?
+
+Significance level (α) is the threshold to reject null hypothesis.
+
+Common value:
+α = 0.05
+
+It controls Type I error (false positive).
+
+1️⃣2️⃣ What is Chi-Square?
+
+Chi-square test is used to test relationship between categorical variables.
+
+Example:
+
+Gender vs Product preference
+
+Education level vs Job type
+
+Used in:
+
+Independence test
+
+Goodness of fit test
+
+1️⃣3️⃣ How Data is Distributed?
+
+Different types of distributions:
+
+Normal distribution (bell curve)
+
+Uniform distribution
+
+Skewed distribution (left or right skewed)
+
+Binomial distribution
+
+Poisson distribution
+
+Example:
+Heights → Normal
+Dice roll → Uniform
+Income → Right skewed
+
+1️⃣4️⃣ What is Inferential Statistics?
+
+Inferential statistics uses sample data to make conclusions about population.
+
+Examples:
+
+Hypothesis testing
+
+Confidence intervals
+
+Regression
+
+1️⃣5️⃣ What is Correlation?
+
+Correlation measures relationship between two variables.
+
+Value ranges:
+
++1 → Strong positive
+
+-1 → Strong negative
+
+0 → No relationship
+
+Example:
+Height and weight → Positive correlation
+
+1️⃣6️⃣ What is Regression Analysis?
+
+Regression predicts dependent variable using independent variables.
+
+Example:
+Predict house price based on area.
+
+Types:
+
+Linear regression
+
+Multiple regression
+
+Logistic regression
+
+1️⃣7️⃣ Independent & Dependent Variables
+
+Independent Variable (X):
+
+Cause/input variable
+
+Dependent Variable (Y):
+
+Effect/output variable
+
+Example:
+Study hours → Independent
+Marks → Dependent
+
+1️⃣8️⃣ How Statistics Impacts ML Models?
+
+Statistics helps in:
+
+Data preprocessing
+
+Feature selection
+
+Model evaluation
+
+Hypothesis testing
+
+Probability estimation
+
+Bias and variance analysis
+
+ML models are built on statistical principles.
+
+1️⃣9️⃣ What are Data Attributes?
+
+Data attributes are characteristics of data.
+
+Examples:
+
+Name
+
+Age
+
+Salary
+
+Gender
+
+Also called variables or features.
+
+2️⃣0️⃣ Qualitative vs Quantitative
+
+Qualitative:
+
+Non-numerical
+
+Categories
+Example: Gender, City
+
+Quantitative:
+
+Numerical
+Example: Age, Salary
+
+2️⃣1️⃣ Continuous vs Categorical Data
+
+Continuous:
+
+Can take any value
+Example: Height, Weight
+
+Categorical:
+
+Limited categories
+Example: Yes/No, Male/Female
+
+2️⃣2️⃣ What is Data?
+
+Data is raw facts and figures collected for analysis.
+
+Example:
+Marks, Sales, Temperature
+
+2️⃣3️⃣ Structured vs Unstructured Data
+
+Structured:
+
+Organized in tables
+
+Rows & columns
+Example: Excel, SQL database
+
+Unstructured:
+
+No fixed format
+Example: Images, Videos, Text
+
+2️⃣4️⃣ What are Outliers?
+
+Outliers are extreme values that differ significantly from other data.
+
+Example:
+Salary dataset: Most salaries 30k–50k
+One value = 5,00,000 → Outlier
+
+2️⃣5️⃣ Why Outliers Are Important?
+
+Affect mean and standard deviation
+
+Distort ML models
+
+Indicate data errors or fraud
+
+2️⃣6️⃣ How to Find Outliers?
+🔹 1. Z-Score Method
+
+If |Z| > 3 → Outlier
+
+🔹 2. IQR Method
+
+Lower Bound = Q1 − 1.5 × IQR
+Upper Bound = Q3 + 1.5 × IQR
+
+Example:
+
+import numpy as np
+
+data = [10,12,14,15,18,100]
+
+Q1 = np.percentile(data,25)
+Q3 = np.percentile(data,75)
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+print("Outliers:", [x for x in data if x < lower or x > upper])

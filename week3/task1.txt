@@ -1,0 +1,187 @@
+1️⃣ What is Pandas? What are the important features of Pandas?
+
+Pandas is an open-source Python library used for data manipulation, data analysis, and data cleaning. It provides powerful data structures such as Series (1D) and DataFrame (2D) for handling structured data efficiently.
+
+Important Features of Pandas:
+
+Easy data handling and cleaning
+
+Handling missing values (NaN support)
+
+Powerful indexing and slicing
+
+GroupBy functionality
+
+Data merging and joining
+
+Reading and writing multiple file formats (CSV, Excel, SQL, JSON)
+
+Time series analysis support
+
+Integration with NumPy, Matplotlib, and Scikit-learn
+
+High performance and optimized operations
+
+2️⃣ How do you handle large datasets efficiently in Pandas?
+
+To handle large datasets efficiently:
+
+Use chunksize while reading large CSV files
+Example: pd.read_csv("file.csv", chunksize=10000)
+
+Use appropriate data types (e.g., int32 instead of int64)
+
+Convert repeated string columns to category type
+
+Remove unnecessary columns
+
+Use vectorized operations instead of loops
+
+Use usecols parameter to load only required columns
+
+Use tools like Dask or Modin for very large datasets
+
+Avoid copying data unnecessarily
+
+3️⃣ Different methods available in Series and their purpose
+
+Some common Series methods:
+
+head() → Returns first 5 rows
+
+tail() → Returns last 5 rows
+
+describe() → Summary statistics
+
+mean() → Calculates average
+
+sum() → Total sum
+
+max() / min() → Maximum and minimum value
+
+value_counts() → Counts frequency of unique values
+
+unique() → Returns unique elements
+
+isnull() → Checks missing values
+
+fillna() → Fills missing values
+
+astype() → Converts data type
+
+sort_values() → Sorts values
+
+apply() → Applies function to elements
+
+4️⃣ How do you optimize memory usage in Pandas?
+
+Memory optimization techniques:
+
+Convert object columns to category
+
+Downcast numeric types (int64 → int32)
+
+Remove unused columns
+
+Use inplace=True when possible
+
+Use usecols when reading files
+
+Delete unnecessary variables using del
+
+Use .memory_usage() to check memory usage
+
+Example:
+
+df["column"] = df["column"].astype("category")
+5️⃣ Explain GroupBy method in Pandas
+
+The GroupBy method is used to split data into groups based on certain criteria, apply operations on each group, and combine the results.
+
+It follows the Split-Apply-Combine concept:
+
+Split data into groups
+
+Apply function (mean, sum, count, etc.)
+
+Combine results
+
+Example:
+
+df.groupby("department")["salary"].mean()
+
+Uses:
+
+Aggregation
+
+Transformation
+
+Filtering grouped data
+
+Business analytics reporting
+
+6️⃣ Difference Between Series and DataFrame
+Feature	Series	DataFrame
+Dimension	1D	2D
+Structure	Single column	Multiple columns
+Index	Yes	Yes (row & column index)
+Example	Salary column	Entire employee table
+
+Series is like a single column.
+DataFrame is like a complete table.
+
+7️⃣ Connect SSMS (SQL Server) to Pandas and display dataset
+
+To connect SQL Server (SSMS) to Pandas:
+
+import pyodbc
+import pandas as pd
+
+conn = pyodbc.connect(
+    "DRIVER={SQL Server};"
+    "SERVER=server_name;"
+    "DATABASE=database_name;"
+    "Trusted_Connection=yes;"
+)
+
+query = "SELECT * FROM table_name"
+df = pd.read_sql(query, conn)
+print(df)
+
+Steps:
+
+Install pyodbc
+
+Create connection
+
+Write SQL query
+
+Load data into DataFrame using pd.read_sql()
+
+8️⃣ Take any dataset from Kaggle and connect to Pandas
+
+Steps:
+
+Download dataset from Kaggle
+
+Place CSV file in project folder
+
+Load using Pandas
+
+Example:
+
+import pandas as pd
+
+df = pd.read_csv("kaggle_dataset.csv")
+print(df.head())
+
+You can then analyze, clean, and visualize the dataset.
+
+9️⃣ Create one Excel file and connect to Pandas
+Create Excel File:
+df.to_excel("output.xlsx", index=False)
+Read Excel File:
+import pandas as pd
+
+df = pd.read_excel("output.xlsx")
+print(df)
