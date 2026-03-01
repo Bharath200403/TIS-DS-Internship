@@ -1,0 +1,161 @@
+1️⃣ What is Dash?
+
+Dash is a Python framework used to build interactive web applications and dashboards without writing HTML, CSS, or JavaScript manually.
+
+It is built on:
+
+Flask (backend)
+
+React.js (frontend)
+
+Plotly.js (interactive charts)
+
+Used for:
+
+Business dashboards
+
+Data science apps
+
+Real-time analytics
+
+2️⃣ Main Components of Dash
+
+Dash has 3 main components:
+
+🔹 1. dash.Dash()
+
+Creates the app instance.
+
+🔹 2. html
+
+Used to create webpage structure (Div, H1, P, etc.)
+
+Example:
+
+from dash import html
+html.H1("Dashboard")
+🔹 3. dcc (Dash Core Components)
+
+Used for interactive components like:
+
+Graphs
+
+Dropdowns
+
+Sliders
+
+Input boxes
+
+Example:
+
+from dash import dcc
+dcc.Dropdown()
+dcc.Graph()
+3️⃣ What are Input and Output in Dash?
+
+In Dash:
+
+Input → Component that triggers change (Dropdown, Slider, Button)
+
+Output → Component that gets updated (Graph, Div, Table)
+
+Example:
+
+from dash.dependencies import Input, Output
+
+Input → user selection
+Output → updated graph
+
+4️⃣ Why is dcc Important?
+
+dcc (Dash Core Components) provides:
+
+✔ Interactive graphs
+✔ Dropdowns
+✔ Sliders
+✔ Date pickers
+✔ Upload components
+
+Without dcc, the dashboard cannot interact dynamically.
+
+5️⃣ What is Callback?
+
+A callback connects Input and Output.
+
+It updates the output whenever input changes.
+
+Example:
+
+@app.callback(
+    Output("graph", "figure"),
+    Input("dropdown", "value")
+)
+def update_graph(selected_value):
+    return updated_figure
+
+👉 Callback makes dashboard interactive.
+
+6️⃣ How Does Dash Handle Frontend & Backend Communication?
+
+Dash works like this:
+
+User changes input (frontend)
+
+Browser sends request to backend (Python server)
+
+Callback function runs
+
+Updated result sent back to frontend
+
+UI updates automatically
+
+Dash uses:
+
+Flask (backend)
+
+React (frontend)
+
+JSON communication
+
+7️⃣ Can One Callback Have Multiple Inputs and Outputs?
+
+✅ Yes.
+
+Example:
+
+@app.callback(
+    [Output("graph1", "figure"),
+     Output("graph2", "figure")],
+    [Input("dropdown", "value"),
+     Input("slider", "value")]
+)
+def update_graphs(dropdown_value, slider_value):
+    return fig1, fig2
+
+✔ Multiple Inputs
+✔ Multiple Outputs
+
+8️⃣ How to Improve Dash Performance?
+🔹 1. Use Caching
+
+Store expensive computations.
+
+🔹 2. Use @callback Efficiently
+
+Avoid unnecessary updates.
+
+🔹 3. Use dcc.Store
+
+Store data in memory instead of recalculating.
+
+🔹 4. Reduce Large Data
+
+Use sampling or aggregation.
+
+🔹 5. Use Background Callbacks
+
+For heavy tasks.
+
+🔹 6. Use Server-side Filtering
+
+Instead of client-side large filtering.

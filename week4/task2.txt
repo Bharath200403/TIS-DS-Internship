@@ -1,0 +1,166 @@
+1️⃣ What is Plotly?
+
+Plotly is a Python library used to create interactive and dynamic visualizations.
+
+Features:
+
+Zoom in/out
+
+Hover tooltips
+
+Interactive legends
+
+Export to HTML
+
+Used for:
+
+Data analysis
+
+Dashboards
+
+Web apps
+
+2️⃣ Different Interfaces in Plotly
+
+Plotly provides:
+
+Plotly Express (px) → High-level interface
+
+Graph Objects (go) → Low-level interface
+
+Dash → For building dashboards
+
+3️⃣ Difference: Plotly Express vs Graph Objects
+Plotly Express	Graph Objects
+Simple & short code	More detailed control
+Good for quick charts	Customization heavy
+Less flexible	Highly flexible
+
+Example:
+
+Plotly Express
+
+import plotly.express as px
+fig = px.scatter(df, x="age", y="income")
+fig.show()
+
+Graph Objects
+
+import plotly.graph_objects as go
+fig = go.Figure()
+fig.add_trace(go.Scatter(x=df["age"], y=df["income"]))
+fig.show()
+4️⃣ How to Create Subplots in Plotly?
+from plotly.subplots import make_subplots
+import plotly.graph_objects as go
+
+fig = make_subplots(rows=1, cols=2)
+
+fig.add_trace(go.Scatter(y=[1,2,3]), row=1, col=1)
+fig.add_trace(go.Bar(y=[3,2,1]), row=1, col=2)
+
+fig.show()
+5️⃣ How to Export Plotly Charts?
+
+Save as HTML:
+
+fig.write_html("chart.html")
+
+Save as image (requires kaleido):
+
+pip install kaleido
+fig.write_image("chart.png")
+6️⃣ How to Make Interactive Dashboards?
+
+Using Dash:
+
+pip install dash
+
+Dash allows:
+
+Multiple charts
+
+Filters
+
+Dropdowns
+
+Callbacks (interactive updates)
+
+7️⃣ Purpose of Heatmap – When to Use?
+
+Heatmap shows data using colors.
+
+Used for:
+
+Correlation matrix
+
+Sales performance
+
+Pattern detection
+
+Large matrix data
+
+Best when comparing many values visually.
+
+8️⃣ Difference: Plotly vs Matplotlib vs Seaborn
+Feature	Plotly	Matplotlib	Seaborn
+Interactive	Yes	No	No
+Dashboard support	Yes	No	No
+Statistical plots	Limited	Basic	Strong
+Customization	High	High	Medium
+Ease of use	Easy	Moderate	Easy
+9️⃣ What is Dashboard?
+
+A dashboard is a visual interface that displays:
+
+KPIs
+
+Charts
+
+Reports
+
+Filters
+
+Used for monitoring business performance.
+
+🔟 How to Create a Dashboard?
+Option 1: Using Dash (Python)
+import dash
+from dash import html
+
+app = dash.Dash(__name__)
+
+app.layout = html.Div([
+    html.H1("My Dashboard")
+])
+
+app.run_server(debug=True)
+Option 2:
+
+Power BI
+
+Tableau
+
+Streamlit
+
+Plotly Dash
+
+1️⃣1️⃣ Different Types of Dashboards
+
+Operational Dashboard
+
+Real-time monitoring
+
+Example: Website traffic
+
+Analytical Dashboard
+
+Detailed data analysis
+
+Example: Sales trends
+
+Strategic Dashboard
+
+High-level KPIs
+
+Used by management
